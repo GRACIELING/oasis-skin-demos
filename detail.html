@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿洲启元｜玩法详情页 · 切换详情皮肤</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-scene="detail">
+<div class="demo-bar">
+  <h1>玩法详情页 · 切换详情皮肤</h1>
+  <span class="sub">主题皮肤交互 Demo · 独立功能入口</span>
+  <nav class="entry-nav" id="entryNav">
+    <a href="index.html" class="home">入口总览</a>
+    <a href="detail.html" data-scene="detail" class="on">① 玩法详情页</a>
+    <a href="home.html" data-scene="home">② 创作者主页</a>
+    <a href="manage.html" data-scene="manage">③ 皮肤资源管理</a>
+  </nav>
+</div>
+<div class="ctrl">
+  <b>服务端时间</b><span class="clock" id="clock"></span>
+  <button class="btn" id="d1">+1 天</button>
+  <button class="btn" id="d7">+7 天</button>
+  <button class="btn" id="d30">+30 天</button>
+  <button class="btn warn" id="jump">跳至 2027-12-25（验证 Q1）</button>
+  <button class="btn" id="play">自动播放（1 秒 = 1 天）</button>
+  <button class="btn" id="reset">重置</button>
+  <label class="toggle"><input type="checkbox" id="globalSkin"> C 区全局换肤</label>
+  <label class="toggle"><input type="checkbox" id="showZones"> 显示 A/B/C/D 分区标注</label>
+  <span style="margin-left:auto;color:#98a9ba;font-size:10px">时间源：服务端 UTC+8，客户端改时无效</span>
+</div>
+<div class="hint"><b>功能入口：</b>玩法详情页封面 →「✦ 切换详情皮肤」。详情页皮肤激活必须同时选择并绑定玩法，一个玩法同一时刻只绑定 1 张卡；切换后旧卡解除绑定、有效期继续计时，可改绑其他玩法用完剩余时长。推荐路径：激活霓虹街区并绑定地图001 → 诡夜宅邸被换下空跑 → 切到地图002，选诡夜宅邸继续使用剩余时长。<br><span class="state-tip">三个入口共享同一份卡实例状态</span>：在任一入口的激活、使用、改绑与时间推进会同步到其他入口；「重置」会清空共享状态。</div>
+<div class="stage-wrap"><div class="stage" id="stage">
+  <div class="scene on" id="sceneDetail" data-skin="">
+    <div class="detail-bg"><div class="ghost g1"></div><div class="ghost g2"></div><div class="ghost g3"></div></div>
+    <div class="detail-window" id="detailWindow">
+      <div class="dw-head zone" data-zone="C 主题色适配">
+        <span class="tt" id="mapTitle">诡异的旧宅</span><span class="code">编号：6471089</span>
+        <div class="mapsel" id="mapSel"></div>
+        <span class="x">×</span>
+      </div>
+      <div class="cover zone" data-zone="A 皮肤主区">
+        <div class="moon"></div><div class="house"></div><div class="win"></div>
+        <div class="score">★ 3.8　值得尝试(55%推荐)</div>
+        <div class="hot">2/4万</div>
+        <div class="ct" id="coverTitle">诡异的旧宅</div>
+        <div class="rec">力荐　这张地图把恐怖氛围和…</div>
+        <button class="skin-btn" id="detailSkinBtn">✦ 切换详情皮肤</button>
+      </div>
+      <div class="skin-state" id="detailSkinState"></div>
+      <div class="stat-row"><div><b>1738</b>点赞</div><div><b>5889</b>收藏</div><div><b>—</b>赞赏</div></div>
+      <div class="tags zone" data-zone="B 主题色适配"><span>解谜</span><span>惊悚</span><span>高难度</span><span class="hi">绿洲尖叫夜 ≫</span></div>
+      <div class="author"><div class="av"></div><div><div class="nm">康市富</div><div class="dt">发布：2026.11.05　最近更新：2026.11.06</div></div><button class="follow">关注</button></div>
+      <div class="desc">旧宅发生来很多诡异的事件，你需要去一探究竟，路上有很多怪事，一定要注意！</div>
+      <div class="dw-foot"><button class="mini">···</button><button class="mini">分享</button><button class="blue">房间</button><button class="blue">招募</button><button class="gold">确定</button></div>
+    </div>
+    <div class="side-tabs"><div class="on">详情</div><div>评论与鉴赏<br>(27)</div></div>
+    <div class="detail-note"><b>详情页皮肤</b>：作用于当前这张玩法的详情页；激活必须同时选择玩法并绑定，一个玩法同一时刻只绑定一张卡。切换后旧卡解除绑定，有效期继续计时，可改绑其他玩法用完剩余时长。</div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="phead"><b id="panelTitle">✦ 皮肤选择</b><span class="x" id="panelClose">×</span></div>
+    <div class="ptip" id="panelTip"></div>
+    <div class="plist" id="skinList"></div>
+    <div class="pfoot"><div class="using" id="using"></div><button class="primary" id="primary"></button><div class="timers" id="timers"></div></div>
+  </aside>
+</div></div>
+</div></div>
+<details class="dev-zone" id="devZone">
+  <summary>演示验证区（内部使用，非游戏内页面）</summary>
+  <p class="dev-note">以下内容仅供需求方校验 Q1–Q3 规则与服务端时间推演，不属于游戏内面向玩家的页面，默认折叠。</p>
+  <div class="dev-row">
+    <div class="info-card"><h3>规则校验 <small>随服务端时间实时变化</small></h3><div class="rules" id="rulesBox"></div></div>
+    <div class="info-card"><h3>有效期时间轴 <small>黄：已绑定　蓝：空跑　红虚线：统一失效</small></h3><div id="timeline"></div></div>
+    <div class="info-card"><h3>事件日志 <small>最近 10 条</small></h3><div class="logbox" id="logBox"></div></div>
+  </div>
+</details>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/core.js"></script>
+</body>
+</html>

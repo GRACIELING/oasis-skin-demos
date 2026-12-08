@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿洲启元｜创作者主页 · 界面主题</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-scene="home">
+<div class="demo-bar">
+  <h1>创作者主页 · 界面主题</h1>
+  <span class="sub">主题皮肤交互 Demo · 独立功能入口</span>
+  <nav class="entry-nav" id="entryNav">
+    <a href="index.html" class="home">入口总览</a>
+    <a href="detail.html" data-scene="detail">① 玩法详情页</a>
+    <a href="home.html" data-scene="home" class="on">② 创作者主页</a>
+    <a href="manage.html" data-scene="manage">③ 皮肤资源管理</a>
+  </nav>
+</div>
+<div class="ctrl">
+  <b>服务端时间</b><span class="clock" id="clock"></span>
+  <button class="btn" id="d1">+1 天</button>
+  <button class="btn" id="d7">+7 天</button>
+  <button class="btn" id="d30">+30 天</button>
+  <button class="btn warn" id="jump">跳至 2027-12-25（验证 Q1）</button>
+  <button class="btn" id="play">自动播放（1 秒 = 1 天）</button>
+  <button class="btn" id="reset">重置</button>
+  <label class="toggle"><input type="checkbox" id="globalSkin"> C 区全局换肤</label>
+  <label class="toggle"><input type="checkbox" id="showZones"> 显示 A/B/C/D 分区标注</label>
+  <span style="margin-left:auto;color:#98a9ba;font-size:10px">时间源：服务端 UTC+8，客户端改时无效</span>
+</div>
+<div class="hint"><b>功能入口：</b>创作者主页右上角 →「✦ 界面主题」。主页皮肤选「使用」即生效并开始计时，主页只有 1 个槽位；被换下的卡空转到到期，不做停用与转移。可用顶部「C 区全局换肤」与「显示 A/B/C/D 分区标注」对照换肤作用范围。推荐路径：用星光主题替换星虹主题，观察旧卡空跑不停止。<br><span class="state-tip">三个入口共享同一份卡实例状态</span>：在任一入口的激活、使用、改绑与时间推进会同步到其他入口；「重置」会清空共享状态。</div>
+<div class="stage-wrap"><div class="stage" id="stage">
+  <div class="scene home-scene" id="sceneHome" data-skin="">
+    <div class="home-top zone" data-zone="C 可选全局">
+      <div class="logo"><i></i>绿洲启元</div>
+      <div class="top-icons"><span>⌂</span><span>◎</span><span>✦</span></div>
+      <div class="top-right"><span class="pill">福利</span><span class="pill">通知</span><span class="close-x">×</span></div>
+      <button class="theme-entry" id="homeSkinBtn">✦ 界面主题</button>
+    </div>
+    <div class="home-body">
+      <div class="home-main">
+        <section class="profile zone" data-zone="A 强换肤">
+          <div class="row1"><div class="avatar">橙</div><div class="nick">辣橙大王</div><span class="bell">◇</span></div>
+          <div class="badge-wrap"><div class="badge"><span>◆</span></div><div class="rank">青铜共创师</div></div>
+          <div class="stats">
+            <div class="stat"><b>2</b><small>玩法</small></div><div class="stat"><b>0</b><small>粉丝数</small></div>
+            <div class="stat"><b>0</b><small>游玩数</small></div><div class="stat"><b>0</b><small>点赞数</small></div>
+            <div class="stat"><b>0</b><small>收藏数</small></div>
+          </div>
+          <div class="honor">全部荣誉 ≫</div>
+          <button class="follow">关注</button>
+        </section>
+        <div class="home-content zone" data-zone="B 主题色适配">
+          <div class="tabs"><div class="tab on">地图</div><div class="tab">合辑</div><div class="filter">最新发布 ▾</div></div>
+          <div class="maps">
+            <div class="map"><div class="pic"><span class="tag">热梗</span></div><div class="cap">辣橙大王的玩法02_副本</div></div>
+            <div class="map"><div class="pic"><span class="tag">老六「打卡」</span></div><div class="cap">辣橙大王的玩法02</div></div>
+          </div>
+        </div>
+      </div>
+      <nav class="side zone" data-zone="D 固定不动">
+        <div class="nav"><i>▣</i>游玩</div><div class="nav"><i>⚒</i>工坊</div><div class="nav"><i>✎</i>共创</div><div class="nav on"><i>☰</i>个人</div>
+        <div class="bottom"><div class="season">新赛季</div><div class="mini">手册</div><div class="mini">特权卡</div></div>
+      </nav>
+    </div>
+    <div class="friend">好友</div><div class="corner">动态</div>
+    <div class="home-tag" id="homeSkinTag"></div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="phead"><b id="panelTitle">✦ 皮肤选择</b><span class="x" id="panelClose">×</span></div>
+    <div class="ptip" id="panelTip"></div>
+    <div class="plist" id="skinList"></div>
+    <div class="pfoot"><div class="using" id="using"></div><button class="primary" id="primary"></button><div class="timers" id="timers"></div></div>
+  </aside>
+</div></div>
+</div></div>
+<details class="dev-zone" id="devZone">
+  <summary>演示验证区（内部使用，非游戏内页面）</summary>
+  <p class="dev-note">以下内容仅供需求方校验 Q1–Q3 规则与服务端时间推演，不属于游戏内面向玩家的页面，默认折叠。</p>
+  <div class="dev-row">
+    <div class="info-card"><h3>规则校验 <small>随服务端时间实时变化</small></h3><div class="rules" id="rulesBox"></div></div>
+    <div class="info-card"><h3>有效期时间轴 <small>黄：已绑定　蓝：空跑　红虚线：统一失效</small></h3><div id="timeline"></div></div>
+    <div class="info-card"><h3>事件日志 <small>最近 10 条</small></h3><div class="logbox" id="logBox"></div></div>
+  </div>
+</details>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/core.js"></script>
+</body>
+</html>

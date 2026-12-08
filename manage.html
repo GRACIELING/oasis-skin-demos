@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿洲启元｜皮肤资源管理 · 平铺卡片</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-scene="manage">
+<div class="demo-bar">
+  <h1>皮肤资源管理 · 平铺卡片</h1>
+  <span class="sub">主题皮肤交互 Demo · 独立功能入口</span>
+  <nav class="entry-nav" id="entryNav">
+    <a href="index.html" class="home">入口总览</a>
+    <a href="detail.html" data-scene="detail">① 玩法详情页</a>
+    <a href="home.html" data-scene="home">② 创作者主页</a>
+    <a href="manage.html" data-scene="manage" class="on">③ 皮肤资源管理</a>
+  </nav>
+</div>
+<div class="ctrl">
+  <b>服务端时间</b><span class="clock" id="clock"></span>
+  <button class="btn" id="d1">+1 天</button>
+  <button class="btn" id="d7">+7 天</button>
+  <button class="btn" id="d30">+30 天</button>
+  <button class="btn warn" id="jump">跳至 2027-12-25（验证 Q1）</button>
+  <button class="btn" id="play">自动播放（1 秒 = 1 天）</button>
+  <button class="btn" id="reset">重置</button>
+  <label class="toggle"><input type="checkbox" id="globalSkin"> C 区全局换肤</label>
+  <label class="toggle"><input type="checkbox" id="showZones"> 显示 A/B/C/D 分区标注</label>
+  <span style="margin-left:auto;color:#98a9ba;font-size:10px">时间源：服务端 UTC+8，客户端改时无效</span>
+</div>
+<div class="hint"><b>功能入口：</b>独立资源管理页，整页平铺卡片墙。按皮肤类型、状态、品级筛选，切换查看／管理模式，卡片内直接激活、使用与改绑；页面内不展示任何内部校验信息。规则校验、有效期时间轴、事件日志在舞台外默认折叠的「演示验证区」。推荐路径：跳至 2027-12-25 激活未激活卡，再 +7 天跨过 12-31，展开验证区查看 Q1。<br><span class="state-tip">三个入口共享同一份卡实例状态</span>：在任一入口的激活、使用、改绑与时间推进会同步到其他入口；「重置」会清空共享状态。</div>
+<div class="stage-wrap"><div class="stage" id="stage">
+  <div class="scene" id="sceneManage">
+    <div class="mgmt">
+      <div class="mgmt-head"><h2>主题皮肤资源管理</h2><span class="sub">平铺卡片 · 区分两类皮肤、主题系列与品级 · 卡片内直接查看与管理</span><span class="svr" id="mgmtClock"></span></div>
+      <div class="mgmt-toolbar">
+        <div class="type-tabs" id="typeTabs">
+          <button data-type="all" class="on">全部</button>
+          <button data-type="detail">详情页皮肤</button>
+          <button data-type="home">主页皮肤</button>
+        </div>
+        <div class="tool-sep"></div>
+        <div class="group" id="filterGroup">
+          <button data-f="all" class="on">全部状态</button>
+          <button data-f="unactivated">未激活</button>
+          <button data-f="showing">生效中</button>
+          <button data-f="idle">空跑</button>
+          <button data-f="expired">已到期</button>
+        </div>
+        <div class="tool-sep"></div>
+        <select class="tier-sel" id="tierFilter" aria-label="按品级筛选">
+          <option value="all">全部品级</option>
+          <option value="N">N 普通</option>
+          <option value="R">R 稀有</option>
+          <option value="SR">SR 史诗</option>
+          <option value="SSR">SSR 传说</option>
+        </select>
+        <div class="group" id="modeGroup">
+          <button data-mode="view">查看</button>
+          <button data-mode="manage" class="on">管理</button>
+        </div>
+        <span class="mgmt-cnt" id="mgmtCnt"></span>
+      </div>
+      <div class="card-wall" id="cardWall"></div>
+    </div>
+  </div>
+</div></div>
+<details class="dev-zone" id="devZone">
+  <summary>演示验证区（内部使用，非游戏内页面）</summary>
+  <p class="dev-note">以下内容仅供需求方校验 Q1–Q3 规则与服务端时间推演，不属于游戏内面向玩家的页面，默认折叠。</p>
+  <div class="dev-row">
+    <div class="info-card"><h3>规则校验 <small>随服务端时间实时变化</small></h3><div class="rules" id="rulesBox"></div></div>
+    <div class="info-card"><h3>有效期时间轴 <small>黄：已绑定　蓝：空跑　红虚线：统一失效</small></h3><div id="timeline"></div></div>
+    <div class="info-card"><h3>事件日志 <small>最近 10 条</small></h3><div class="logbox" id="logBox"></div></div>
+  </div>
+</details>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/core.js"></script>
+</body>
+</html>
