@@ -280,6 +280,7 @@
 
   /* 渲染：管理页 */
   function renderManage(){
+    if(window.OASIS_MANAGE_RENDER)return window.OASIS_MANAGE_RENDER(window.OASIS);
     $('mgmtClock').textContent='服务端时间 '+fmt(S.clock)+'（UTC+8）';
     var bs=$('typeTabs').querySelectorAll('button');
     for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].dataset.type===S.type);
@@ -448,6 +449,10 @@
   loadState();
   log('初始：地图001 使用诡夜宅邸；霜雪工坊 D-004 与深海主题 H-004 已激活但空跑');
   log('同一皮肤资源可持有多张卡：D-001 / D-003、H-001 / H-003');
+  window.OASIS={get S(){return S},$:$,RES:RES,TIER:TIER,MAPS:MAPS,LS:LS,UNIFIED_MIN:UNIFIED_MIN,
+    fmt:fmt,fmtShort:fmtShort,remain:remain,statusOf:statusOf,boundLabel:boundLabel,cardLabel:cardLabel,
+    typeName:typeName,confirmUse:confirmUse,chooseMapThen:chooseMapThen,doUse:doUse,toast:toast,log:log,
+    renderAll:renderAll,renderDev:renderDev,saveState:saveState,loadState:loadState,advance:advance,expireCheck:expireCheck};
   setScene(SCENE);
   window.addEventListener('storage',function(e){
     if(e.key===LS){loadState();expireCheck();renderAll();toast('已同步其他功能入口的状态');}
