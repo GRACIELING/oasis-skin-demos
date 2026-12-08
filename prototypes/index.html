@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绿洲启元｜皮肤方案原型 · 交互 Demo 导航</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#e9eff5;color:#1f2f42;padding:36px 20px 60px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:22px;margin-bottom:8px}
+.lead{font-size:13px;color:#6d849c;line-height:1.9;margin-bottom:24px}
+.back{display:inline-block;font-size:12px;color:#2a5d8f;margin-bottom:20px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #dce7f0;border-radius:12px;padding:20px;text-decoration:none;color:inherit;display:block;transition:.15s}
+.card:hover{border-color:#2b8fe0;transform:translateY(-2px);box-shadow:0 10px 28px rgba(28,54,80,.12)}
+.no{font-size:11px;color:#2b8fe0;font-weight:700;letter-spacing:.08em}
+.card h2{font-size:16px;margin:8px 0 10px}
+.card p{font-size:12px;color:#6d849c;line-height:1.85}
+.entry{display:inline-block;margin-top:14px;background:#e8f3fb;color:#2a5d8f;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700}
+.note{margin-top:24px;background:#fff;border:1px solid #dce7f0;border-radius:10px;padding:16px 20px;font-size:12px;color:#6d849c;line-height:1.9}
+.note b{color:#2a5d8f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 返回功能入口 Demo</a>
+  <h1>皮肤方案原型 · 交互 Demo</h1>
+  <p class="lead">需求方案阶段的两个独立可交互原型，基于绿洲创作者主页现状与「界面主题」方案。与功能入口 Demo 不共享状态，纯前端、无外部依赖，可直接操作。</p>
+  <div class="grid">
+    <a class="card" href="01_theme_switch.html">
+      <div class="no">PROTOTYPE 01</div><h2>创作者主页 · 界面主题换肤</h2>
+      <p>复刻绿洲现状主页并叠加主题面板：5 种卡片态、首次激活二次确认、创想商城兑换、续期、切回默认；含 A/B/C/D 分区标注与 C 区全局换肤开关，可推进演示时间观察倒计时。</p>
+      <span class="entry">入口：右上角「✦ 界面主题」</span>
+    </a>
+    <a class="card" href="02_validity_sandbox.html">
+      <div class="no">PROTOTYPE 02</div><h2>皮肤有效期规则沙盘</h2>
+      <p>把「不可暂停、多皮肤并行计时」变成可验证的数值：并行时间轴、展示轨迹、规则校验三卡与事件日志；可激活、切换展示、兑换、续期，推进时间后看到期自动回退默认皮肤。</p>
+      <span class="entry">入口：服务端时间控制条</span>
+    </a>
+  </div>
+  <div class="note">
+    <b>核心规则：</b>解锁 ≠ 激活 ≠ 展示。首次手动「使用」写入 T0 起算 N 个自然日；切换展示、切回默认、下线、冻结、下架均不暂停、不重置、不补时；多个已激活皮肤各自独立倒计时，未展示仍准点到期；到期自动回退默认皮肤，所有权与记录保留。
+  </div>
+</div>
+</body>
+</html>

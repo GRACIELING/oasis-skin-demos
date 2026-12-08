@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 1｜绿洲启元 创作者主页 · 界面主题换肤</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#eef2f7;color:#22344c;padding:18px}
+.bar{max-width:1280px;margin:0 auto 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+.bar .sub{font-size:12px;color:#6d8099}
+.bar .spacer{flex:1}
+.toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:#40536b;background:#fff;border:1px solid #dce4ef;border-radius:18px;padding:6px 12px;cursor:pointer;user-select:none}
+.toggle input{accent-color:#3f76cf}
+.hint{max-width:1280px;margin:0 auto 10px;font-size:12px;color:#6d8099;background:#fff;border:1px solid #e2e9f2;border-radius:8px;padding:8px 12px;line-height:1.7}
+.stage{
+  --bg-a:#dcebfb;--bg-b:#a8c3e6;
+  --card-a:#f0f6ff;--card-b:#d6e5f8;
+  --card-border:rgba(255,255,255,.92);
+  --ink:#22344c;--ink-2:#6d8099;
+  --accent:#f3b52b;--accent-ink:#5a4100;
+  --link:#3f76cf;--tab-active:#e8f1ff;--map-title:#eaf2fc;--chip:#e7f0fb;
+  --badge-a:#ffd66b;--badge-b:#e59a2b;
+  --deco-1:rgba(255,255,255,.6);--deco-2:rgba(120,170,230,.3);
+  position:relative;width:1280px;height:720px;margin:0 auto;border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#dcebfb,#a8c3e6);
+  box-shadow:0 12px 40px rgba(40,70,110,.18);transform-origin:top center;
+}
+.stage.global-skin{background:linear-gradient(135deg,var(--bg-a),var(--bg-b))}
+.stage[data-theme="starlight"]{--bg-a:#3a2d72;--bg-b:#7a5fc0;--card-a:#2b2350;--card-b:#4b3a8f;--card-border:rgba(190,170,255,.55);--ink:#f4efff;--ink-2:#c6b9ea;--accent:#ffd45e;--accent-ink:#4a3400;--link:#c9b6ff;--tab-active:#3a2c6e;--map-title:#3d2f78;--chip:#3a2c6e;--badge-a:#ffe27a;--badge-b:#c07a2a;--deco-1:rgba(255,235,150,.75);--deco-2:rgba(190,160,255,.35)}
+.stage[data-theme="starrainbow"]{--bg-a:#ffe6f0;--bg-b:#ffc4d8;--card-a:#fff3f7;--card-b:#ffd7e6;--card-border:rgba(255,255,255,.95);--ink:#5b2540;--ink-2:#a05b76;--accent:#ffb02e;--accent-ink:#5a3400;--link:#e0578c;--tab-active:#ffe1ec;--map-title:#ffdfea;--chip:#ffe4ee;--badge-a:#ffe07a;--badge-b:#e8873a;--deco-1:rgba(255,255,255,.8);--deco-2:rgba(255,150,190,.35)}
+.stage[data-theme="deepsea"]{--bg-a:#cdeef4;--bg-b:#79b9d4;--card-a:#e9fbfd;--card-b:#b9e4f0;--card-border:rgba(255,255,255,.9);--ink:#164455;--ink-2:#4d8296;--accent:#ffc94a;--accent-ink:#4a3600;--link:#1f8bab;--tab-active:#dff5fa;--map-title:#d9f2f8;--chip:#dcf2f7;--badge-a:#ffe07a;--badge-b:#d08a2c;--deco-1:rgba(255,255,255,.65);--deco-2:rgba(80,190,220,.3)}
+.stage[data-theme="floral"]{--bg-a:#e6f6dd;--bg-b:#a9d6b4;--card-a:#f4fbed;--card-b:#d8efd2;--card-border:rgba(255,255,255,.92);--ink:#28503a;--ink-2:#6b9278;--accent:#ffc94a;--accent-ink:#4a3600;--link:#3d9066;--tab-active:#e4f5db;--map-title:#e2f3d9;--chip:#e2f3d9;--badge-a:#ffe07a;--badge-b:#d08a2c;--deco-1:rgba(255,255,255,.65);--deco-2:rgba(120,200,140,.3)}
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.topbar{height:56px;display:flex;align-items:center;gap:18px;padding:0 20px;background:rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.45);position:relative;z-index:2}
+.stage.global-skin .topbar{background:var(--deco-1)}
+.logo{font-size:20px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(40,80,140,.5);letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,#fff,#b9dcff);display:inline-block;transform:rotate(-20deg)}
+.top-icons{display:flex;gap:16px;color:rgba(255,255,255,.9);font-size:16px}
+.top-icons span{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.28);display:grid;place-items:center;font-size:13px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#fff}
+.top-right .pill{background:rgba(255,255,255,.32);border-radius:14px;padding:5px 10px}
+.close-x{width:28px;height:28px;border-radius:8px;background:rgba(30,60,100,.35);display:grid;place-items:center;color:#fff;font-size:16px}
+.theme-entry{margin-left:6px;border:none;cursor:pointer;border-radius:16px;padding:8px 14px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#5f8ff0,#8a5ce0);box-shadow:0 4px 12px rgba(70,90,190,.35)}
+.theme-entry:hover{filter:brightness(1.08)}
+.body{flex:1;display:flex;min-height:0}
+.main{flex:1;display:flex;gap:18px;padding:22px 20px 22px 32px;min-width:0}
+.profile{width:288px;flex:none;border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--card-a),var(--card-b));border:2px solid var(--card-border);
+  box-shadow:0 8px 24px rgba(40,80,130,.16);color:var(--ink)}
+.profile::before{content:"";position:absolute;top:-40px;right:-30px;width:170px;height:110px;border-radius:50%;background:var(--deco-2);filter:blur(2px)}
+.profile::after{content:"✦";position:absolute;top:8px;left:12px;font-size:20px;color:var(--deco-1)}
+.profile .row1{display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+.avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#ffb8c8,#fff);border:2px solid #fff;display:grid;place-items:center;font-size:14px;color:#a04a6a;font-weight:700}
+.nick{font-size:15px;font-weight:700}
+.bell{margin-left:auto;font-size:15px;color:var(--ink-2)}
+.badge-wrap{text-align:center;margin:14px 0 8px;position:relative;z-index:1}
+.badge{width:70px;height:74px;margin:0 auto;clip-path:polygon(50% 0,100% 26%,100% 74%,50% 100%,0 74%,0 26%);
+  background:linear-gradient(160deg,var(--badge-a),var(--badge-b));display:grid;place-items:center;box-shadow:0 6px 14px rgba(120,90,20,.28)}
+.badge span{font-size:24px;color:#fff;text-shadow:0 2px 4px rgba(120,70,0,.5)}
+.rank{font-size:16px;font-weight:800;margin-top:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px 6px;margin-top:12px;position:relative;z-index:1}
+.stat{text-align:center}
+.stat b{display:block;font-size:16px}
+.stat small{font-size:11px;color:var(--ink-2)}
+.honor{text-align:center;font-size:12px;color:var(--link);margin:14px 0 12px;cursor:pointer}
+.follow{width:100%;border:none;border-radius:9px;padding:10px;font-size:14px;font-weight:700;color:var(--accent-ink);background:linear-gradient(135deg,#ffd96b,var(--accent));cursor:pointer}
+.content{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;align-items:center;gap:8px}
+.tab{padding:7px 20px;border-radius:8px 8px 0 0;font-size:13px;font-weight:700;background:rgba(255,255,255,.42);color:var(--ink-2);cursor:pointer}
+.tab.on{background:var(--tab-active);color:var(--ink)}
+.filter{margin-left:auto;font-size:12px;color:var(--ink);background:rgba(255,255,255,.5);border-radius:8px;padding:7px 12px}
+.maps{display:flex;gap:14px}
+.map{width:230px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid var(--card-border)}
+.map .pic{height:112px;position:relative;background:linear-gradient(160deg,#8fa9b8,#5f7f92)}
+.map:nth-child(2) .pic{background:linear-gradient(160deg,#b6a48a,#7c8060)}
+.map .pic::before{content:"";position:absolute;left:18%;top:28%;width:64%;height:46%;background:rgba(255,255,255,.22);border:2px dashed rgba(255,255,255,.5);border-radius:6px}
+.map .pic::after{content:"🌳";position:absolute;left:40%;top:34%;font-size:26px}
+.map .tag{position:absolute;left:8px;top:8px;background:rgba(30,50,80,.6);color:#fff;font-size:10px;border-radius:5px;padding:2px 7px}
+.map .cap{padding:8px 10px;font-size:12px;font-weight:700;color:var(--ink);background:var(--map-title)}
+.side{width:78px;flex:none;background:linear-gradient(180deg,#3f6699,#2e4e7c);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;color:#dce9fb;font-size:12px}
+.side .nav{width:64px;padding:11px 0;border-radius:10px;text-align:center;line-height:1.5;cursor:pointer}
+.side .nav.on{background:#f2f7ff;color:#2f5a96;font-weight:800;box-shadow:0 3px 10px rgba(20,40,80,.25)}
+.side .nav i{display:block;font-size:17px;font-style:normal;margin-bottom:2px}
+.side .bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center}
+.side .season{background:#ffb52e;color:#4a3300;font-size:10px;font-weight:800;border-radius:6px;padding:3px 7px}
+.side .mini{font-size:11px;opacity:.85}
+.corner{position:absolute;left:18px;bottom:16px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ce8ff,#2f8fd8);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;box-shadow:0 4px 14px rgba(30,90,150,.4)}
+.corner::after{content:"新";position:absolute;right:-4px;top:-4px;background:#ff5d5d;color:#fff;font-size:10px;border-radius:8px;padding:1px 5px}
+.friend{position:absolute;left:0;top:44%;background:rgba(255,255,255,.55);border-radius:0 8px 8px 0;padding:9px 6px;font-size:11px;color:#3d5b80;writing-mode:vertical-rl}
+
+/* 主题面板 */
+.panel{position:absolute;right:86px;top:56px;bottom:0;width:322px;background:rgba(248,251,255,.97);border-left:1px solid #dce6f3;box-shadow:-10px 0 30px rgba(30,60,110,.18);z-index:6;display:flex;flex-direction:column;transform:translateX(430px);transition:transform .28s ease}
+.panel.open{transform:translateX(0)}
+.panel .phead{padding:14px 16px;background:linear-gradient(135deg,#5f8ff0,#8a5ce0);color:#fff;display:flex;align-items:center;gap:8px}
+.panel .phead b{font-size:15px}
+.panel .phead .x{margin-left:auto;cursor:pointer;font-size:18px;opacity:.9}
+.plist{flex:1;overflow:auto;padding:12px}
+.skin{border:2px solid transparent;border-radius:12px;padding:9px;margin-bottom:10px;background:#fff;cursor:pointer;position:relative;box-shadow:0 2px 8px rgba(40,70,110,.08);transition:border-color .15s,transform .15s}
+.skin:hover{transform:translateY(-1px)}
+.skin.sel{border-color:#5f8ff0}
+.skin.showing{border-color:#f3b52b}
+.skin .preview{height:56px;border-radius:8px;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.skin .preview::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.55) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.4) 0 2px,transparent 3px)}
+.skin .preview.p-default{background:linear-gradient(135deg,#cfe2fa,#8bb3e0)}
+.skin .preview.p-starlight{background:linear-gradient(135deg,#3a2d72,#9a72d8)}
+.skin .preview.p-starrainbow{background:linear-gradient(135deg,#ff8fb8,#ffd36e,#8fd8ff)}
+.skin .preview.p-deepsea{background:linear-gradient(135deg,#2f8bab,#9fe0ee)}
+.skin .preview.p-floral{background:linear-gradient(135deg,#7fc79a,#e2f5c8)}
+.skin .meta{display:flex;align-items:center;gap:8px;margin-top:7px}
+.skin .meta b{font-size:13px;color:#22344c}
+.skin .meta .tag2{font-size:10px;border-radius:10px;padding:2px 7px;background:#e8f0fb;color:#3f6fae}
+.skin .meta .tag2.show{background:#fff0c9;color:#8a6100}
+.skin .meta .tag2.lock{background:#eceff4;color:#71809a}
+.skin .meta .tag2.exp{background:#ffe6e4;color:#b6483f}
+.skin .meta .tag2.active{background:#e2f5ec;color:#227a55}
+.skin .sub2{font-size:11px;color:#7c8ba1;margin-top:4px;line-height:1.5}
+.skin .lockmask{position:absolute;inset:0;background:rgba(240,244,250,.62);border-radius:10px;display:grid;place-items:center;font-size:22px;color:#71809a;pointer-events:none}
+.skin .expired .preview{filter:grayscale(.75)}
+.pfoot{border-top:1px solid #e2e9f2;padding:10px 14px;background:#fff}
+.using{display:flex;align-items:center;gap:8px;font-size:12px;color:#40536b;margin-bottom:9px}
+.using b{color:#22344c}
+.using .remain{margin-left:auto;color:#b6781c;font-weight:700}
+.primary{width:100%;border:none;border-radius:9px;padding:11px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,#5f8ff0,#4b6fd6);cursor:pointer}
+.primary:disabled{background:#c8d3e2;color:#7d8ca2;cursor:not-allowed}
+.primary.gold{background:linear-gradient(135deg,#ffc94a,#f0a41e);color:#4a3400}
+.timers{margin-top:9px;border-top:1px dashed #dce4ef;padding-top:8px}
+.timers .t-title{font-size:11px;color:#7c8ba1;margin-bottom:5px}
+.trow{display:flex;gap:6px;font-size:11px;color:#40536b;padding:2px 0}
+.trow .dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex:none}
+.trow .r{margin-left:auto;font-weight:700;color:#b6781c}
+
+/* 演示控制条 */
+.controls{max-width:1280px;margin:12px auto 0;background:#fff;border:1px solid #e2e9f2;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#40536b}
+.controls b{color:#22344c}
+.controls .clock{font-variant-numeric:tabular-nums;background:#eef4ff;border-radius:6px;padding:5px 10px;color:#2f5a96;font-weight:700}
+.btn{border:1px solid #d3ddee;background:#f7faff;color:#33517c;border-radius:7px;padding:6px 11px;font-size:12px;cursor:pointer}
+.btn:hover{background:#e9f1ff}
+.btn.on{background:#3f76cf;color:#fff;border-color:#3f76cf}
+.controls .note{margin-left:auto;color:#7c8ba1;font-size:11px}
+.logline{max-width:1280px;margin:8px auto 0;font-size:11px;color:#7c8ba1;line-height:1.7}
+
+/* 弹窗 / toast / 分区标注 */
+.mask{position:fixed;inset:0;background:rgba(20,35,60,.45);z-index:20;display:none;place-items:center}
+.mask.on{display:grid}
+.modal{width:390px;background:#fff;border-radius:14px;padding:20px;box-shadow:0 20px 60px rgba(20,40,80,.3)}
+.modal h3{font-size:16px;margin-bottom:10px}
+.modal p{font-size:13px;color:#54677f;line-height:1.8;margin-bottom:8px}
+.modal .warn{background:#fff7e4;border-left:3px solid #f0b429;padding:9px 11px;border-radius:6px;color:#7a5a10;font-size:12px;line-height:1.7}
+.modal .acts{display:flex;gap:9px;margin-top:16px}
+.modal .acts button{flex:1;border-radius:8px;padding:10px;font-size:13px;cursor:pointer;border:1px solid #d3ddee;background:#fff;color:#40536b}
+.modal .acts button.ok{background:#3f76cf;border-color:#3f76cf;color:#fff;font-weight:700}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-14px);background:#2c3f5c;color:#fff;font-size:13px;border-radius:9px;padding:10px 18px;opacity:0;transition:.25s;z-index:30;pointer-events:none;box-shadow:0 8px 24px rgba(20,40,80,.25)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.stage.show-zones .zone{position:relative;outline:3px dashed rgba(255,120,40,.9);outline-offset:-3px}
+.stage.show-zones .zone::after{content:attr(data-zone);position:absolute;top:2px;right:4px;background:rgba(255,120,40,.95);color:#fff;font-size:10px;padding:2px 6px;border-radius:5px;z-index:9}
+@media(max-width:1320px){body{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Demo 1｜创作者主页 · 界面主题换肤</h1>
+  <span class="sub">基于绿洲现状 + 元梦「界面主题」方案</span>
+  <span class="spacer"></span>
+  <label class="toggle"><input type="checkbox" id="globalSkin"> C 区全局换肤（Q10）</label>
+  <label class="toggle"><input type="checkbox" id="showZones"> 显示 A/B/C/D 分区标注</label>
+</div>
+<div class="hint">点击右上角「界面主题」打开面板 → 选卡片预览 → 点底部按钮提交。首次使用会弹二次确认；「暂未解锁」可模拟创想商城兑换；「已过期」可模拟续期。推进演示时间可观察倒计时变化。</div>
+
+<div class="stage" id="stage" data-theme="default">
+  <div class="app">
+    <div class="topbar zone" data-zone="C 可选全局">
+      <div class="logo"><i></i>绿洲启元</div>
+      <div class="top-icons"><span>⌂</span><span>◎</span><span>✦</span></div>
+      <div class="top-right"><span class="pill">福利</span><span class="pill">通知</span><span class="close-x">×</span></div>
+      <button class="theme-entry" id="themeEntry">✦ 界面主题</button>
+    </div>
+    <div class="body">
+      <div class="main">
+        <section class="profile zone" data-zone="A 强换肤" id="profile">
+          <div class="row1"><div class="avatar">橙</div><div class="nick">辣橙大王</div><span class="bell">🔔</span></div>
+          <div class="badge-wrap"><div class="badge"><span>◆</span></div><div class="rank">青铜共创师</div></div>
+          <div class="stats">
+            <div class="stat"><b>2</b><small>玩法</small></div>
+            <div class="stat"><b>0</b><small>粉丝数</small></div>
+            <div class="stat"><b>0</b><small>游玩数</small></div>
+            <div class="stat"><b>0</b><small>点赞数</small></div>
+            <div class="stat"><b>0</b><small>收藏数</small></div>
+          </div>
+          <div class="honor">全部荣誉 ≫</div>
+          <button class="follow">关注</button>
+        </section>
+        <div class="content zone" data-zone="B 主题色适配">
+          <div class="tabs"><div class="tab on">地图</div><div class="tab">合辑</div><div class="filter">最新发布 ▾</div></div>
+          <div class="maps">
+            <div class="map"><div class="pic"><span class="tag">热梗</span></div><div class="cap">辣橙大王的玩法02_副本</div></div>
+            <div class="map"><div class="pic"><span class="tag">老六「打卡」</span></div><div class="cap">辣橙大王的玩法02</div></div>
+          </div>
+        </div>
+      </div>
+      <nav class="side zone" data-zone="D 固定不动">
+        <div class="nav"><i>▣</i>游玩</div>
+        <div class="nav"><i>⚒</i>工坊</div>
+        <div class="nav"><i>✎</i>共创</div>
+        <div class="nav on"><i>☰</i>个人</div>
+        <div class="bottom"><div class="season">新赛季</div><div class="mini">手册</div><div class="mini">特权卡</div></div>
+      </nav>
+    </div>
+    <div class="friend">好友</div>
+    <div class="corner">动态</div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="phead"><b>✦ 界面主题</b><span class="x" id="panelClose">×</span></div>
+    <div class="plist" id="skinList"></div>
+    <div class="pfoot">
+      <div class="using" id="using"></div>
+      <button class="primary" id="primary"></button>
+      <div class="timers" id="timers"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="controls">
+  <b>演示时间</b><span class="clock" id="clock"></span>
+  <button class="btn" id="plus1">+1 天</button>
+  <button class="btn" id="plus7">+7 天</button>
+  <button class="btn" id="play">自动播放（1 秒 = 1 天）</button>
+  <button class="btn" id="reset">重置</button>
+  <span class="note">时间源按服务端 UTC+8 模拟，客户端改时不影响判定</span>
+</div>
+<div class="logline" id="logLine">事件日志：等待操作</div>
+
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = Date.UTC(2026,10,19,2,0,0); // 北京时间 2026-11-19 10:00
+  var D = 1440;
+  var S = {
+    clock: 0, playing:false, timer:null,
+    displaying:"default", preview:null, selected:"default", panel:false,
+    coins:3800,
+    skins:[
+      {id:"default", name:"默认", days:0, status:"default", sub:"系统内置 · 永久有效 · 不可兑换", price:0},
+      {id:"starlight", name:"星光主题", days:30, status:"unlocked", sub:"已解锁 · 未使用 · 使用后开启 30 天", price:0},
+      {id:"starrainbow", name:"星虹主题", days:7, status:"active", t0:-2*D, expire:-2*D+7*D, sub:"活动获取 · 已激活，未展示仍计时", price:0},
+      {id:"deepsea", name:"深海主题", days:90, status:"locked", sub:"创想商城兑换 · 1,200 创想币 · 90 天", price:1200},
+      {id:"floral", name:"花漾主题", days:30, status:"expired", t0:-32*D, expire:-32*D+30*D, sub:"已过期 · 到期时间 11-17 10:00", price:900}
+    ],
+    logs:[]
+  };
+  function $(id){return document.getElementById(id)}
+  function byId(id){for(var i=0;i<S.skins.length;i++){if(S.skins[i].id===id)return S.skins[i]}return null}
+  function pad(n){return n<10?"0"+n:""+n}
+  function fmt(min){var d=new Date(BASE+min*60000+8*3600000);
+    return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())+" "+pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())}
+  function remain(s){var m=s.expire-S.clock;if(m<=0)return "已到期";
+    return Math.floor(m/D)+" 天 "+Math.floor((m%D)/60)+" 小时"}
+  function statusOf(s){
+    if(s.id==="default")return S.displaying==="default"?"showing":"switchable";
+    return s.status
+  }
+  function tagInfo(st){
+    return {showing:["展示中","show"],active:["生效中","active"],unlocked:["未使用",""],
+      locked:["暂未解锁","lock"],expired:["已过期","exp"],switchable:["可切换",""],"default":["可切换",""]}[st]||["",""];
+  }
+  function log(t){S.logs.unshift("["+fmt(S.clock)+"] "+t);if(S.logs.length>6)S.logs.pop();
+    $("logLine").textContent="事件日志："+S.logs.join("　｜　")}
+  function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");
+    clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2200)}
+  function applyTheme(){var tid=S.preview||S.displaying;$("stage").dataset.theme=tid}
+
+  function renderList(){
+    var html="";
+    S.skins.forEach(function(s){
+      var st=statusOf(s), t=tagInfo(st), sel=S.selected===s.id?"sel":"", showing=st==="showing"?"showing":"";
+      var sub=s.sub;
+      if(s.id!=="default"&&s.expire!=null&&(st==="active"||st==="showing"))sub="剩余 "+remain(s)+" · T0 "+fmt(s.t0);
+      if(st==="expired")sub=s.sub;
+      html+='<div class="skin '+sel+' '+showing+'" data-id="'+s.id+'">'+
+        '<div class="preview p-'+s.id+'">'+(st==="locked"?"":s.name)+'</div>'+
+        (st==="locked"?'<div class="lockmask">🔒</div>':'')+
+        '<div class="meta"><b>'+s.name+'</b><span class="tag2 '+t[1]+'">'+t[0]+'</span>'+
+        (st==="showing"?'<span class="tag2 show" style="margin-left:auto">使用中</span>':'')+'</div>'+
+        '<div class="sub2">'+sub+'</div></div>';
+    });
+    $("skinList").innerHTML=html;
+    var nodes=$("skinList").querySelectorAll(".skin");
+    for(var i=0;i<nodes.length;i++){nodes[i].onclick=function(){select(this.dataset.id)}}
+  }
+  function renderFoot(){
+    var cur=S.displaying==="default"?"默认":byId(S.displaying).name;
+    var s=S.displaying==="default"?null:byId(S.displaying);
+    $("using").innerHTML="<span>当前使用中：<b>"+cur+"</b></span><span class='remain'>"+(s&&s.expire!=null?"剩余 "+remain(s):"永久有效")+"</span>";
+    var st=statusOf(byId(S.selected)), btn=$("primary"), txt="", gold=false, dis=false;
+    var sk=byId(S.selected);
+    if(st==="showing"){txt="使用中";dis=true}
+    else if(st==="active"||st==="switchable"){txt=S.selected==="default"?"切回默认皮肤":"切换为展示中（不重置计时）"}
+    else if(st==="unlocked"){txt="使用并开启 "+sk.days+" 天有效期";gold=true}
+    else if(st==="locked"){txt="去创想商城兑换（"+sk.price+" 创想币）"}
+    else if(st==="expired"){txt="续期 / 重新兑换（累加 "+sk.days+" 天）";gold=true}
+    btn.textContent=txt;btn.disabled=dis;btn.className="primary"+(gold?" gold":"");
+    var rows="";
+    S.skins.forEach(function(x){
+      if(x.id==="default"||x.expire==null)return;
+      if(x.status!=="active"&&x.status!=="showing")return;
+      var isShow=S.displaying===x.id;
+      rows+='<div class="trow"><span class="dot" style="background:'+(isShow?"#f0b429":"#5f8ff0")+'"></span>'+
+        x.name+"（"+(isShow?"展示中":"未展示，仍计时")+'）<span class="r">'+remain(x)+"</span></div>";
+    });
+    $("timers").innerHTML='<div class="t-title">已激活皮肤倒计时（未展示同样在走）</div>'+(rows||'<div class="t-row" style="color:#9aa8ba">暂无已激活皮肤</div>');
+    $("clock").textContent=fmt(S.clock)+"（UTC+8）";
+  }
+  function render(){applyTheme();renderList();renderFoot()}
+  function select(id){S.selected=id;var s=byId(id),st=statusOf(s);
+    S.preview=(st==="locked"||st==="expired")?null:id;render()}
+  function expireCheck(){
+    S.skins.forEach(function(s){
+      if(s.id==="default"||s.expire==null)return;
+      if((s.status==="active"||s.status==="showing")&&s.expire<=S.clock){
+        var wasShow=S.displaying===s.id;
+        s.status="expired";s.sub="已过期 · 到期时间 "+fmt(s.expire);
+        if(wasShow){S.displaying="default";toast(s.name+"已到期，已回退默认皮肤");}
+        log(s.name+"到期，状态转已过期"+(wasShow?"，自动回退默认皮肤":""));
+        if(S.selected===s.id)S.preview=null;
+      }
+    });
+  }
+  function advance(days){
+    S.clock+=days*D;expireCheck();render();
+  }
+  function openModal(title,body,okText,onOk){
+    $("modal").innerHTML="<h3>"+title+"</h3>"+body+'<div class="acts"><button id="mCancel">取消</button><button class="ok" id="mOk">'+okText+"</button></div>";
+    $("mask").classList.add("on");
+    $("mCancel").onclick=function(){$("mask").classList.remove("on")};
+    $("mOk").onclick=function(){$("mask").classList.remove("on");onOk()};
+  }
+  function primary(){
+    var s=byId(S.selected),st=statusOf(s);
+    if(st==="showing")return;
+    if(st==="active"||st==="switchable"){
+      var prev=S.displaying==="default"?"默认":byId(S.displaying).name;
+      S.displaying=S.selected==="default"?"default":S.selected;
+      if(s.id!=="default")s.status="showing";
+      S.skins.forEach(function(x){if(x.id!==S.displaying&&x.id!=="default"&&x.status==="showing")x.status="active"});
+      S.preview=null;render();
+      toast("已切换为「"+(S.displaying==="default"?"默认":byId(S.displaying).name)+"」，"+prev+"的倒计时继续");
+      log("切换展示："+prev+" → "+(S.displaying==="default"?"默认":byId(S.displaying).name)+"，不重置 T0");
+      return;
+    }
+    if(st==="unlocked"){
+      openModal("使用「"+s.name+"」",
+        "<p>使用后将开启本主题 <b>"+s.days+" 天</b>有效期，倒计时从当前服务器时间开始计算。</p>"+
+        '<div class="warn">倒计时不因切换主题、切回默认、下线或暂不使用而暂停、重置或补时。已激活的其他主题仍独立计时。</div>',
+        "确认使用",function(){
+          s.t0=S.clock;s.expire=S.clock+s.days*D;s.status="showing";S.displaying=s.id;
+          S.skins.forEach(function(x){if(x.id!==s.id&&x.id!=="default"&&x.status==="showing")x.status="active"});
+          S.preview=null;render();toast("已激活 "+s.name+"，倒计时开始");
+          log("首次激活 "+s.name+"，T0="+fmt(s.t0)+"，到期="+fmt(s.expire));
+        });
+      return;
+    }
+    if(st==="locked"){
+      openModal("创想商城兑换",
+        "<p>「"+s.name+"」需消耗 <b>"+s.price+" 创想币</b>，当前余额 "+S.coins+" 创想币。</p>"+
+        '<div class="warn">兑换成功后只解锁，不自动激活、不开始计时；可在主题面板中手动使用。</div>',
+        "确认兑换",function(){
+          if(S.coins<s.price){toast("创想币不足，兑换失败");log("兑换失败：创想币不足，已全额回滚");return}
+          S.coins-=s.price;s.status="unlocked";s.sub="已解锁 · 未使用 · 使用后开启 "+s.days+" 天";
+          render();toast("兑换成功，已解锁 "+s.name);log("创想商城兑换 "+s.name+"，扣 "+s.price+" 创想币，仅解锁不激活");
+        });
+      return;
+    }
+    if(st==="expired"){
+      openModal("续期「"+s.name+"」",
+        "<p>续期将在<b>原到期时间</b>上累加 "+s.days+" 天，不重置 T0、不补回已过期的时间。</p>"+
+        '<div class="warn">原到期：'+fmt(s.expire)+"　续期后："+fmt(s.expire+s.days*D)+"</div>",
+        "确认续期",function(){
+          if(S.coins<s.price){toast("创想币不足，续期失败");return}
+          S.coins-=s.price;s.expire+=s.days*D;s.status="active";
+          s.sub="续期生效中 · 到期 "+fmt(s.expire);
+          S.preview=null;render();toast("续期成功，需手动使用");log("续期 "+s.name+"，到期累加至 "+fmt(s.expire)+"，T0 不变");
+        });
+    }
+  }
+  // 事件绑定
+  $("themeEntry").onclick=function(){S.panel=!$("panel").classList.contains("open");
+    $("panel").classList.toggle("open",S.panel);if(!S.panel){S.preview=null;render()}};
+  $("panelClose").onclick=function(){$("panel").classList.remove("open");S.preview=null;render()};
+  $("primary").onclick=primary;
+  $("globalSkin").onchange=function(){$("stage").classList.toggle("global-skin",this.checked);
+    log((this.checked?"开启":"关闭")+" C 区全局换肤")};
+  $("showZones").onchange=function(){$("stage").classList.toggle("show-zones",this.checked)};
+  $("plus1").onclick=function(){advance(1);log("演示时间 +1 天，所有已激活主题倒计时同步减少")};
+  $("plus7").onclick=function(){advance(7);log("演示时间 +7 天，所有已激活主题倒计时同步减少")};
+  $("play").onclick=function(){
+    S.playing=!S.playing;this.classList.toggle("on",S.playing);
+    this.textContent=S.playing?"暂停播放":"自动播放（1 秒 = 1 天）";
+    if(S.playing){var b=this;S.timer=setInterval(function(){advance(1)},1000)}
+    else{clearInterval(S.timer)};
+    log(S.playing?"开启自动播放（1 秒 = 1 天）":"暂停自动播放");
+  };
+  $("reset").onclick=function(){
+    if(S.timer)clearInterval(S.timer);S.playing=false;
+    $("play").classList.remove("on");$("play").textContent="自动播放（1 秒 = 1 天）";
+    S.clock=0;S.displaying="default";S.preview=null;S.selected="default";S.coins=3800;S.logs=[];
+    S.skins[1].status="unlocked";S.skins[1].t0=null;S.skins[1].expire=null;
+    S.skins[2].status="active";S.skins[2].t0=-2*D;S.skins[2].expire=-2*D+7*D;
+    S.skins[3].status="locked";S.skins[4].status="expired";S.skins[4].t0=-32*D;S.skins[4].expire=-32*D+30*D;
+    render();$("logLine").textContent="事件日志：已重置";
+  };
+  // 自适应缩放
+  function fit(){var w=window.innerWidth-36;var sc=Math.min(1,w/1280);
+    $("stage").style.transform="scale("+sc+")";
+    $("stage").style.marginBottom=(720*(sc-1))+"px";
+  }
+  window.addEventListener("resize",fit);
+  render();fit();
+  $("logLine").textContent="事件日志：初始状态 —— 星虹主题已激活且未展示，花漾主题已过期";
+})();
+</script>
+</body>
+</html>

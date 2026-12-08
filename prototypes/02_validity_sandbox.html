@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 2｜皮肤有效期规则沙盘 · 并行计时</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#eef2f7;color:#22344c;padding:18px}
+.bar{max-width:1280px;margin:0 auto 10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar h1{font-size:18px;font-weight:700}
+.bar .sub{font-size:12px;color:#6d8099}
+.hint{max-width:1280px;margin:0 auto 12px;font-size:12px;color:#6d8099;background:#fff;border:1px solid #e2e9f2;border-radius:8px;padding:8px 12px;line-height:1.7}
+.controls{max-width:1280px;margin:0 auto 12px;background:#fff;border:1px solid #e2e9f2;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:#40536b}
+.controls b{color:#22344c}
+.clock{font-variant-numeric:tabular-nums;background:#eef4ff;border-radius:6px;padding:5px 10px;color:#2f5a96;font-weight:700}
+.btn{border:1px solid #d3ddee;background:#f7faff;color:#33517c;border-radius:7px;padding:6px 11px;font-size:12px;cursor:pointer}
+.btn:hover{background:#e9f1ff}
+.btn.on{background:#3f76cf;color:#fff;border-color:#3f76cf}
+.btn.warn{border-color:#f0c98a;background:#fff8ea;color:#8a6100}
+.layout{max-width:1280px;margin:0 auto;display:flex;gap:12px;align-items:flex-start}
+.col-left{width:400px;flex:none;background:#fff;border:1px solid #e2e9f2;border-radius:12px;padding:14px}
+.col-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid #e2e9f2;border-radius:12px;padding:14px}
+.card h2{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 small{font-size:11px;color:#8b99ad;font-weight:400}
+.skin{border:1px solid #e5ebf3;border-radius:10px;padding:10px;margin-bottom:10px;background:#fbfdff}
+.skin .top{display:flex;align-items:center;gap:8px}
+.swatch{width:26px;height:26px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.skin .nm{font-size:13px;font-weight:700}
+.tag{font-size:10px;border-radius:10px;padding:2px 7px;background:#e8f0fb;color:#3f6fae}
+.tag.show{background:#fff0c9;color:#8a6100}
+.tag.active{background:#e2f5ec;color:#227a55}
+.tag.lock{background:#eceff4;color:#71809a}
+.tag.exp{background:#ffe6e4;color:#b6483f}
+.skin .kv{font-size:11px;color:#6d8099;margin-top:7px;line-height:1.7;font-variant-numeric:tabular-nums}
+.skin .kv b{color:#22344c}
+.track{height:8px;border-radius:5px;background:#e9eef5;margin:7px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;transition:width .2s}
+.ops{display:flex;gap:6px}
+.ops button{flex:1;border:1px solid #d3ddee;background:#fff;border-radius:7px;padding:7px 4px;font-size:11px;color:#33517c;cursor:pointer}
+.ops button:hover{background:#eef4ff}
+.ops button:disabled{background:#f2f5f9;color:#9aa8ba;cursor:not-allowed}
+.ops button.hi{background:#3f76cf;border-color:#3f76cf;color:#fff;font-weight:700}
+.now{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#eef4ff,#f7f0ff);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.now .big{font-size:15px;font-weight:800;color:#2f5a96}
+.now .r{font-size:11px;color:#6d8099}
+.now button{margin-left:auto;border:1px solid #c9d8f0;background:#fff;border-radius:7px;padding:6px 10px;font-size:11px;color:#33517c;cursor:pointer}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#7c8ba1;margin-top:6px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.rule{border:1px solid #e5ebf3;border-radius:9px;padding:10px;background:#fbfdff}
+.rule .rt{font-size:11px;color:#8b99ad;margin-bottom:6px}
+.rule .rv{font-size:13px;font-weight:700;color:#22344c;line-height:1.6;font-variant-numeric:tabular-nums}
+.rule .rv em{font-style:normal;color:#b6781c}
+.rule .rd{font-size:11px;color:#6d8099;margin-top:5px;line-height:1.6}
+.logbox{max-height:118px;overflow:auto;font-size:11px;color:#54677f;line-height:1.9;font-variant-numeric:tabular-nums}
+.logbox div{border-bottom:1px dashed #edf1f6;padding:1px 0}
+.logbox .hl{color:#b6483f}
+.toast{position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-14px);background:#2c3f5c;color:#fff;font-size:13px;border-radius:9px;padding:10px 18px;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:1100px){.layout{flex-direction:column}.col-left{width:100%}.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><h1>Demo 2｜皮肤有效期规则沙盘</h1><span class="sub">解锁 ≠ 激活 ≠ 展示 · 多皮肤并行独立计时</span></div>
+<div class="hint">推进演示时间，观察：① 切换展示或切回默认后，所有已激活皮肤的剩余时长同步减少；② 未展示的皮肤不会暂停；③ 到点自动回退默认皮肤。上方按钮可激活、兑换、续期并查看时间轴。</div>
+
+<div class="controls">
+  <b>服务端时间</b><span class="clock" id="clock"></span>
+  <button class="btn" id="h1">+1 小时</button>
+  <button class="btn" id="d1">+1 天</button>
+  <button class="btn" id="d7">+7 天</button>
+  <button class="btn" id="play">自动播放（1 秒 = 1 天）</button>
+  <button class="btn warn" id="reset">重置</button>
+  <span style="margin-left:auto;color:#8b99ad;font-size:11px">时间源：服务端 UTC+8，客户端改时无效</span>
+</div>
+
+<div class="layout">
+  <div class="col-left">
+    <h2 style="font-size:14px;margin-bottom:10px">皮肤资产 <small>点击操作，右侧时间轴实时更新</small></h2>
+    <div id="skins"></div>
+  </div>
+  <div class="col-right">
+    <div class="card">
+      <h2>当前展示 <small>同一时刻仅 1 个「展示中」</small></h2>
+      <div class="now"><div class="swatch" id="nowSwatch"></div><div><div class="big" id="nowName"></div><div class="r" id="nowRemain"></div></div><button id="toDefault">切回默认皮肤</button></div>
+      <div id="timeline"></div>
+      <div class="legend">
+        <span><i style="background:#9db9dc"></i>默认</span>
+        <span><i style="background:#7a5fc0"></i>星光 30 天</span>
+        <span><i style="background:#ff8fb8"></i>星虹 7 天</span>
+        <span><i style="background:#3fa9c9"></i>深海 90 天</span>
+        <span><i style="background:#7fc79a"></i>花漾 30 天</span>
+        <span><i style="background:#e8635a"></i>当前时间线</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>规则校验 <small>数值随演示时间实时变化</small></h2>
+      <div class="rules">
+        <div class="rule"><div class="rt">① 多皮肤并行独立计时</div><div class="rv" id="r1"></div><div class="rd">每个皮肤持有独立 T0 与到期时间</div></div>
+        <div class="rule"><div class="rt">② 未展示不暂停、不补时</div><div class="rv" id="r2"></div><div class="rd">自上次切换以来，未展示皮肤剩余同步减少</div></div>
+        <div class="rule"><div class="rt">③ 到期自动回退默认</div><div class="rv" id="r3"></div><div class="rd">到期转「已过期」，不扣资产、保留记录</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>事件日志 <small>最近 12 条</small></h2>
+      <div class="logbox" id="logs"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE=Date.UTC(2026,10,19,2,0,0), D=1440;
+  var COLOR={default:"#9db9dc",starlight:"#7a5fc0",starrainbow:"#ff8fb8",deepsea:"#3fa9c9",floral:"#7fc79a"};
+  var INIT=[
+    {id:"default",name:"默认",days:0,status:"default",price:0},
+    {id:"starlight",name:"星光主题",days:30,status:"unlocked",price:0},
+    {id:"starrainbow",name:"星虹主题",days:7,status:"active",t0:-2*D,expire:5*D,price:0},
+    {id:"deepsea",name:"深海主题",days:90,status:"locked",price:1200},
+    {id:"floral",name:"花漾主题",days:30,status:"expired",t0:-32*D,expire:-2*D,price:900}
+  ];
+  var S={clock:0,displaying:"default",coins:3800,playing:false,timer:null,
+    skins:JSON.parse(JSON.stringify(INIT)),logs:[],lastSwitch:0,history:[{start:-5*D,id:"default",end:null}],lastExpire:"暂未触发"};
+  function $(i){return document.getElementById(i)}
+  function byId(id){for(var i=0;i<S.skins.length;i++)if(S.skins[i].id===id)return S.skins[i];return null}
+  function pad(n){return n<10?"0"+n:""+n}
+  function fmt(m){var d=new Date(BASE+m*60000+8*3600000);
+    return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())+" "+pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())}
+  function fmtDay(m){var d=new Date(BASE+m*60000+8*3600000);return pad(d.getUTCMonth()+1)+"/"+pad(d.getUTCDate())}
+  function remain(s){var m=s.expire-S.clock;if(m<=0)return "已到期";return Math.floor(m/D)+"天"+Math.floor((m%D)/60)+"小时"}
+  function statusOf(s){if(s.id==="default")return S.displaying==="default"?"showing":"switchable";return s.status}
+  function tag(st){return {showing:["展示中","show"],active:["生效中","active"],switchable:["可切换",""],unlocked:["已解锁·未激活",""],locked:["暂未解锁","lock"],expired:["已过期","exp"]}[st]||["",""]}
+  function log(t,hl){S.logs.unshift({t:"["+fmt(S.clock)+"] "+t,hl:!!hl});if(S.logs.length>12)S.logs.pop();renderLogs()}
+  function renderLogs(){$("logs").innerHTML=S.logs.map(function(x){return '<div class="'+(x.hl?"hl":"")+'">'+x.t+"</div>"}).join("")}
+  function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},2200)}
+  function setDisplay(id){
+    var prev=S.displaying==="default"?"默认":byId(S.displaying).name;
+    S.history[S.history.length-1].end=S.clock;S.history.push({start:S.clock,id:id,end:null});
+    S.lastSwitch=S.clock;S.displaying=id;
+    S.skins.forEach(function(s){if(s.id==="default")return;
+      if(s.id===id&&s.status!=="expired"&&s.status!=="locked"&&s.status!=="unlocked")s.status="showing";
+      else if(s.status==="showing")s.status="active"});
+    log("切换展示："+prev+" → "+(id==="default"?"默认":byId(id).name)+"，不重置任何 T0");
+    toast("已切换，其他已激活皮肤继续计时");
+  }
+  function expireCheck(){
+    S.skins.forEach(function(s){
+      if(s.id==="default"||s.expire==null)return;
+      if((s.status==="active"||s.status==="showing")&&s.expire<=S.clock){
+        var was=S.displaying===s.id;
+        s.status="expired";S.lastExpire=s.name+" 于 "+fmt(s.expire)+" 到期";
+        if(was){S.history[S.history.length-1].end=S.clock;S.history.push({start:S.clock,id:"default",end:null});S.displaying="default"}
+        log(s.name+" 到期，状态转已过期"+(was?"，自动回退默认皮肤":""),true);
+        toast(s.name+"已到期"+(was?"，已回退默认皮肤":""));
+      }
+    });
+  }
+  function advance(minutes){S.clock+=minutes;expireCheck();render()}
+  function act(s){
+    var st=statusOf(s);
+    if(st==="showing"||st==="switchable"&&s.id==="default"&&S.displaying==="default")return;
+    if(st==="active"||st==="switchable"){setDisplay(s.id);render();return}
+    if(st==="unlocked"){
+      s.t0=S.clock;s.expire=S.clock+s.days*D;s.status="showing";
+      S.history[S.history.length-1].end=S.clock;S.history.push({start:S.clock,id:s.id,end:null});
+      S.lastSwitch=S.clock;S.displaying=s.id;
+      S.skins.forEach(function(x){if(x.id!==s.id&&x.id!=="default"&&x.status==="showing")x.status="active"});
+      log("首次激活 "+s.name+"：T0="+fmt(s.t0)+"，到期="+fmt(s.expire)+"，倒计时开始");
+      toast("已激活 "+s.name+"，有效期 "+s.days+" 天");render();return;
+    }
+    if(st==="locked"){
+      if(S.coins<s.price){log("兑换失败：创想币不足，已全额回滚",true);toast("创想币不足");return}
+      S.coins-=s.price;s.status="unlocked";
+      log("创想商城兑换 "+s.name+"，扣 "+s.price+" 创想币；仅解锁，不激活、不计时");
+      toast("兑换成功，已解锁（未激活）");render();return;
+    }
+    if(st==="expired"){
+      if(S.coins<s.price){toast("创想币不足");return}
+      S.coins-=s.price;s.expire+=s.days*D;s.status="active";s.sub="续期生效 · 到期 "+fmt(s.expire);
+      log("续期 "+s.name+"：在原到期时间累加 "+s.days+" 天至 "+fmt(s.expire)+"，T0 不变");
+      toast("续期成功，需手动使用");render();
+    }
+  }
+  function renderSkins(){
+    var html="";
+    S.skins.forEach(function(s){
+      var st=statusOf(s),t=tag(st),btn="",dis="",hi="";
+      if(st==="showing"){btn="使用中";dis=" disabled"}
+      else if(st==="switchable"){btn="切回默认"}
+      else if(st==="active"){btn="切换为展示中";hi=" hi"}
+      else if(st==="unlocked"){btn="使用（激活 "+s.days+" 天）";hi=" hi"}
+      else if(st==="locked"){btn="兑换解锁（"+s.price+" 创想币）"}
+      else if(st==="expired"){btn="续期（累加 "+s.days+" 天）"}
+      var kv="",track="";
+      if(s.id==="default"){kv="永久有效 · 不可兑换 · 无需激活"}
+      else if(s.expire==null){kv="尚未激活，<b>不计时</b>"}
+      else{
+        var used=Math.max(0,Math.min(s.expire-s.t0,S.clock-s.t0));
+        var pct=Math.max(0,Math.min(100,used/(s.expire-s.t0)*100));
+        var color=(st==="expired")?"#b9c4d2":COLOR[s.id];
+        var tail=(st==="expired")?"已过期，不计时":(S.displaying===s.id?"展示中":"未展示，仍计时");
+        kv="T0 <b>"+fmt(s.t0)+"</b>　到期 <b>"+fmt(s.expire)+"</b><br>剩余 <b>"+remain(s)+"</b>　"+tail;
+        track='<div class="track"><i style="width:'+pct+"%;background:"+color+'"></i></div>';
+      }
+      html+='<div class="skin"><div class="top"><div class="swatch" style="background:'+COLOR[s.id]+'"></div>'+
+        '<span class="nm">'+s.name+'</span><span class="tag '+t[1]+'">'+t[0]+'</span></div>'+
+        '<div class="kv">'+kv+"</div>"+track+
+        '<div class="ops"><button class="'+hi+'" data-id="'+s.id+'"'+dis+'>'+btn+"</button></div></div>";
+    });
+    $("skins").innerHTML=html;
+    var ns=$("skins").querySelectorAll("button[data-id]");
+    for(var i=0;i<ns.length;i++)ns[i].onclick=function(){act(byId(this.dataset.id))};
+  }
+  function renderNow(){
+    var s=S.displaying==="default"?null:byId(S.displaying);
+    $("nowSwatch").style.background=COLOR[S.displaying];
+    $("nowName").textContent=s?s.name:"默认";
+    $("nowRemain").textContent=s&&s.expire!=null?"剩余 "+remain(s)+" · 到期 "+fmt(s.expire):"系统内置 · 永久有效";
+  }
+  function renderTimeline(){
+    var W=900,H=310,x0=78,x1=862,aMin=-5*D,aMax=Math.max(30*D,S.clock+8*D);
+    function X(m){return x0+(m-aMin)/(aMax-aMin)*(x1-x0)}
+    var out=['<svg viewBox="0 0 '+W+" "+H+'" xmlns="http://www.w3.org/2000/svg">'];
+    out.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#fbfdff" rx="8"/>');
+    // 网格与日期
+    for(var d=-5;d<=Math.ceil(aMax/D);d+=5){
+      var m=d*D,x=X(m);
+      out.push('<line x1="'+x+'" y1="34" x2="'+x+'" y2="272" stroke="#e8eef6" stroke-width="1"/>');
+      out.push('<text x="'+x+'" y="26" font-size="10" fill="#8b99ad" text-anchor="middle">'+fmtDay(m)+"</text>");
+    }
+    // 展示轨迹
+    out.push('<text x="6" y="52" font-size="11" fill="#54677f">展示轨迹</text>');
+    S.history.forEach(function(h){
+      var st=X(h.start),en=X(h.end==null?S.clock:h.end);
+      if(en<st)en=st;
+      out.push('<rect x="'+st+'" y="40" width="'+(en-st)+'" height="16" rx="4" fill="'+COLOR[h.id]+'" opacity=".85"/>');
+      if(en-st>52)out.push('<text x="'+(st+5)+'" y="52" font-size="9" fill="#fff">'+(h.id==="default"?"默认":byId(h.id).name)+"</text>");
+    });
+    // 泳道
+    var lanes=["starlight","starrainbow","deepsea","floral"];
+    lanes.forEach(function(id,i){
+      var s=byId(id),y=76+i*50,st=statusOf(s);
+      out.push('<text x="6" y="'+(y+20)+'" font-size="11" fill="#40536b">'+s.name+"</text>");
+      out.push('<line x1="'+x0+'" y1="'+(y+24)+'" x2="'+x1+'" y2="'+(y+24)+'" stroke="#edf1f6" stroke-width="10" stroke-linecap="round"/>');
+      if(s.expire==null){
+        out.push('<line x1="'+X(-2*D)+'" y1="'+(y+24)+'" x2="'+X(6*D)+'" y2="'+(y+24)+'" stroke="#cbd6e4" stroke-width="4" stroke-dasharray="6 5"/>');
+        out.push('<text x="'+X(-2*D)+'" y="'+(y+12)+'" font-size="10" fill="#9aa8ba">未激活 · 不计时</text>');
+      }else{
+        var ex=Math.min(X(s.expire),x1),bx=X(s.t0),w=Math.max(2,ex-bx),c=(st==="expired")?"#b9c4d2":COLOR[id];
+        out.push('<rect x="'+bx+'" y="'+(y+17)+'" width="'+w+'" height="14" rx="7" fill="'+c+'" opacity=".9"/>');
+        var cur=Math.min(S.clock,s.expire),ux=X(cur)-bx;
+        if(ux>0)out.push('<rect x="'+bx+'" y="'+(y+17)+'" width="'+Math.min(ux,w)+'" height="14" rx="7" fill="#22344c" opacity=".22"/>');
+        out.push('<circle cx="'+ex+'" cy="'+(y+24)+'" r="4" fill="'+(st==="expired"?"#e8635a":c)+'"/>');
+        out.push('<text x="'+(bx+4)+'" y="'+(y+12)+'" font-size="10" fill="#6d8099">'+s.days+" 天</text>");
+        if(st==="expired")out.push('<text x="'+(ex-4)+'" y="'+(y+12)+'" font-size="10" fill="#b6483f" text-anchor="end">已到期</text>');
+      }
+    });
+    // 当前时间线
+    var nx=X(S.clock);
+    out.push('<line x1="'+nx+'" y1="34" x2="'+nx+'" y2="272" stroke="#e8635a" stroke-width="2" stroke-dasharray="5 4"/>');
+    out.push('<rect x="'+(nx-27)+'" y="278" width="54" height="18" rx="5" fill="#e8635a"/>');
+    out.push('<text x="'+nx+'" y="291" font-size="10" fill="#fff" text-anchor="middle">现在</text>');
+    out.push("</svg>");
+    $("timeline").innerHTML=out.join("");
+  }
+  function renderRules(){
+    var act=S.skins.filter(function(s){return s.id!=="default"&&(s.status==="active"||s.status==="showing")});
+    $("r1").innerHTML=act.length?act.map(function(s){
+      return s.name+" <em>"+remain(s)+"</em>"+(S.displaying===s.id?"（展示中）":"（未展示）")}).join("<br>"):"暂无已激活皮肤";
+    var gap=S.clock-S.lastSwitch, gapD=Math.floor(gap/D), gapH=Math.floor((gap%D)/60);
+    var idle=act.filter(function(s){return S.displaying!==s.id});
+    $("r2").innerHTML=idle.length?"自上次切换已过 <em>"+gapD+" 天 "+gapH+" 小时</em><br>"+idle[0].name+" 剩余同步减少 "+(gapD+" 天 "+gapH+" 小时"):"当前无未展示的已激活皮肤";
+    $("r3").innerHTML=S.lastExpire==="暂未触发"?"<em>暂未触发</em>":"<em>"+S.lastExpire+"</em>";
+  }
+  function render(){
+    $("clock").textContent=fmt(S.clock)+"（UTC+8）";
+    renderSkins();renderNow();renderTimeline();renderRules();renderLogs();
+  }
+  $("h1").onclick=function(){advance(60)};
+  $("d1").onclick=function(){advance(D)};
+  $("d7").onclick=function(){advance(7*D)};
+  $("play").onclick=function(){
+    S.playing=!S.playing;this.classList.toggle("on",S.playing);
+    this.textContent=S.playing?"暂停播放":"自动播放（1 秒 = 1 天）";
+    if(S.playing){S.timer=setInterval(function(){advance(D)},1000)}else clearInterval(S.timer);
+  };
+  $("toDefault").onclick=function(){if(S.displaying==="default"){toast("当前已是默认皮肤");return}setDisplay("default");render()};
+  $("reset").onclick=function(){
+    if(S.timer)clearInterval(S.timer);S.playing=false;
+    $("play").classList.remove("on");$("play").textContent="自动播放（1 秒 = 1 天）";
+    S.clock=0;S.displaying="default";S.coins=3800;S.logs=[];S.lastSwitch=0;
+    S.lastExpire="暂未触发";S.skins=JSON.parse(JSON.stringify(INIT));
+    S.history=[{start:-5*D,id:"default",end:null}];
+    log("已重置到初始状态");render();
+  };
+  render();
+  log("初始：星虹主题已激活且未展示；星光已解锁未激活；深海未解锁；花漾已过期");
+})();
+</script>
+</body>
+</html>
