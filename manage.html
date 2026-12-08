@@ -30,44 +30,68 @@
   <label class="toggle"><input type="checkbox" id="showZones"> 显示 A/B/C/D 分区标注</label>
   <span style="margin-left:auto;color:#98a9ba;font-size:10px">时间源：服务端 UTC+8，客户端改时无效</span>
 </div>
-<div class="hint"><b>功能入口：</b>「我的资产」界面，参照截图样式重做：右侧蓝色导航、左侧选中资源详情 + 右侧三列网格、金色选中态。点击网格卡片切换左侧详情，详情面板提供「立即使用／取消使用」与「修改生效玩法／效果预览」；详情页皮肤点「立即使用」弹出「选择我的玩法」挑选玩法后确认。顶部可按类型、状态、品级筛选并排序。规则与时间模型不变，页面内不展示内部校验信息；规则校验、有效期时间轴、事件日志在舞台外默认折叠的「演示验证区」。推荐路径：跳至 2027-12-25 激活未激活卡，再 +7 天跨过 12-31，展开验证区查看 Q1。<br><span class="state-tip">三个入口共享同一份卡实例状态</span>：在任一入口的激活、使用、改绑与时间推进会同步到其他入口；「重置」会清空共享状态。</div>
+<div class="hint"><b>功能入口：</b>「我的资产 · 玩法主题皮肤」，按版本更新重做：两个类型 tab 可多选（默认全选，至少保留一种）、状态筛选、最近获取／即将过期排序；左详情含获取时间、道具有效期、激活时间、可用范围、生效中玩法。「立即使用／取消使用」「修改生效玩法」「效果预览」「选择我的玩法」弹窗与二次确认框均可用。卡实例状态、时间沙盘与激活／解绑规则仍由共享逻辑提供，另外两个入口不变。推荐路径：跳至 2027-12-25 激活未激活卡，再 +7 天跨过 12-31，展开舞台外验证区查看 Q1。<br><span class="state-tip">三个入口共享同一份卡实例状态</span>：在任一入口的激活、使用、改绑与时间推进会同步到其他入口；「重置」会清空共享状态。</div>
 <div class="stage-wrap"><div class="stage" id="stage">
-  <div class="scene on" id="sceneManage">
-    <div class="asset-win">
-      <div class="asset-title">我的资产</div>
-      <div class="asset-close" id="assetClose">×</div>
-      <div class="asset-body">
-        <aside class="asset-detail" id="assetDetail"></aside>
-        <section class="asset-main">
-          <div class="asset-toolbar">
-            <div class="a-tabs" id="mTypeTabs">
-              <button data-type="detail" class="on">详情页皮肤</button>
-              <button data-type="home">主页皮肤</button>
-            </div>
-            <div class="a-states" id="mStateTabs">
-              <button data-f="all" class="on">全部状态</button>
-              <button data-f="unactivated">未激活</button>
-              <button data-f="showing">生效中</button>
-              <button data-f="expired">已失效</button>
-            </div>
-            <select class="a-sel" id="mTierSel" aria-label="按品级筛选">
-              <option value="all">全部品级</option><option value="N">N 普通</option>
-              <option value="R">R 稀有</option><option value="SR">SR 史诗</option><option value="SSR">SSR 传说</option>
-            </select>
-            <select class="a-sel" id="mSortSel" aria-label="排序">
-              <option value="recent">最近获取</option><option value="tier">按品级</option><option value="remain">按剩余时长</option>
-            </select>
-          </div>
-          <div class="asset-grid" id="mGrid"></div>
-          <div class="asset-foot"><span id="mCount"></span><span id="mClock"></span></div>
-        </section>
+  <div class="main">
+    <div class="page-title">我的资产</div>
+    <div class="detail" id="detail"></div>
+    <div class="list">
+      <div class="bar">
+        <button class="tab on" data-type="detail">详情页皮肤</button>
+        <button class="tab on" data-type="home">主页皮肤</button>
+        <div class="sep"></div>
+        <div class="seg" id="seg">
+          <button class="on" data-s="all">全部状态</button>
+          <button data-s="inactive">未激活</button>
+          <button data-s="active">生效中</button>
+          <button data-s="expired">已失效</button>
+        </div>
+        <div class="sep"></div>
+        <select id="sort" aria-label="排序">
+          <option value="recent">最近获取</option><option value="expire">即将过期</option>
+        </select>
       </div>
-      <nav class="asset-nav">
-        <div class="an-x"></div><div>成就</div><div>数据中心</div><div>绿洲钱包</div>
-        <div>作品反馈</div><div>灵感中心</div><div class="on">我的资产</div>
-      </nav>
+      <div class="grid" id="grid"></div>
+      <div class="list-foot"><span id="listCount"></span><span id="listClock"></span></div>
     </div>
   </div>
+  <div class="side">
+    <div class="close" id="stageClose">✕</div>
+    <div class="nav" id="nav">
+      <div>成就</div><div>数据中心</div><div>绿洲钱包</div><div>作品反馈</div>
+      <div>灵感中心</div><div class="on">我的资产</div>
+    </div>
+    <div class="pix"></div>
+  </div>
+
+  <!-- 选择玩法弹窗 -->
+  <div class="mask" id="gameMask">
+    <div class="modal">
+      <div class="m-head"><span id="gmTitle">选择我的玩法</span><span class="x" id="gmClose">×</span></div>
+      <div class="m-body" id="gameList"></div>
+      <div class="m-foot">
+        <button class="btn light" id="gmPreview">效果预览</button>
+        <button class="btn" id="gmConfirm">确认使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认框 -->
+  <div class="mask" id="cfMask" style="z-index:15">
+    <div class="confirm">
+      <p id="cfText"></p>
+      <button class="btn light" id="cfCancel">取消</button>
+      <button class="btn" id="cfOk">确认</button>
+    </div>
+  </div>
+
+  <!-- 效果预览 -->
+  <div class="preview" id="preview">
+    <div class="pv-top"><span id="pvTitle">效果预览</span><button class="btn" id="pvClose">退出预览</button></div>
+    <div class="pv-body" id="pvBody"></div>
+  </div>
+
+  <div id="mToast"></div>
 </div></div>
 <details class="dev-zone" id="devZone">
   <summary>演示验证区（内部使用，非游戏内页面）</summary>
